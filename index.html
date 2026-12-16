@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="da">
 <head>
@@ -87,7 +86,15 @@
     .review-card footer { padding: 0; text-align: left; font-weight: 700; color: var(--ink); }
     .review-card footer span { display: block; font-size: .85rem; font-weight: 400; color: var(--muted); }
     .site-footer { padding: 24px 16px; color: #66666b; text-align: center; font-size: .92rem; }
+    .gift-preview { padding: 8px 0 24px; }
+    .gift-card { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+    .gift-card h2 { font-size: clamp(1.55rem, 3vw, 2rem); margin-bottom: 10px; }
+    .gift-card p { color: var(--muted); margin: 0; }
+    .gift-action { display: grid; gap: 10px; text-align: center; }
+    .gift-action strong { font-size: 1.35rem; }
     @media (max-width: 760px) {
+      .gift-card { grid-template-columns: minmax(0, 1fr); }
+      .gift-action { text-align: left; }
       .topbar-inner { min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
       .top-nav { flex-wrap: wrap; gap: 8px; }
       .top-link { font-size: .87rem; }
@@ -111,6 +118,7 @@
       <div class="brand">Hovmand – Kropsterapi</div>
       <nav class="top-nav" aria-label="Hovedmenu">
         <a class="top-link top-link-reviews" href="#anbefalinger">Læs hvad andre siger</a>
+        <a class="top-link top-link-reviews" href="/gavekort.html">Gavekort</a>
         <a class="top-link" href="#booking">Book tid</a>
       </nav>
     </div>
@@ -136,6 +144,15 @@
             <a class="button button-light" href="tel:+4520723144">Ring 20 72 31 44</a>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="gift-preview wrap" aria-labelledby="gift-title">
+      <div class="treatment-card gift-card">
+        <div>
+          <h2 id="gift-title">Giv en gave, der kan mærkes</h2>
+          <p>En stund med ro, nærvær og omsorg for kroppen. 60 minutters ManuVision kropsterapi – Farum eller Islands Brygge.</p>
+        </div>
+        <div class="gift-action"><strong>895 kr.</strong><a class="button button-dark" href="/gavekort.html">Bestil gavekort</a></div>
       </div>
     </section>
     <section class="treatment">
@@ -283,4 +300,3 @@
   <footer class="site-footer">© 2026 Hovmand – Kropsterapi · Islands Brygge og Farum</footer>
 </body>
 </html>
-forside-v5-portraet.txt vises.
