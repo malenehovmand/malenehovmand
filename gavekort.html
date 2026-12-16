@@ -114,6 +114,12 @@
     button.button { font:inherit; font-weight:750; cursor:pointer; width:100%; }
     button:disabled { opacity:.5; cursor:not-allowed; }
     .notice { padding:12px 14px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+    .payment-panel { margin-top:20px; }
+    .payment-panel[hidden] { display:none; }
+    .payment-details { display:grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap:8px 12px; }
+    .payment-details dt { color:var(--muted); }
+    .payment-details dd { margin:0; font-weight:750; overflow-wrap:anywhere; }
+    #gavekort-vilkaar { scroll-margin-top:160px; }
     .steps { padding:0 0 60px; }
     .steps ol { padding-left:1.35rem; color:#353539; }
     .steps li + li { margin-top:8px; }
@@ -149,7 +155,7 @@
         </div>
         <div class="gift-form">
           <h2>Bestil gavekort</h2>
-          <p>Send en uforpligtende forespørgsel. Jeg sender dig betalingsoplysninger og vilkår på e-mail, inden du beslutter dig.</p>
+          <p>Udfyld formularen, og få straks betalingsoplysninger til bankoverførsel. Det er uforpligtende at indsende formularen; du køber først gavekortet, når du betaler.</p>
           <form id="gavekort-form" action="https://formspree.io/f/mvkrqqyd" method="POST">
             <input type="hidden" name="produkt" value="Gavekort – 60 minutters ManuVision kropsterapi">
             <input type="hidden" name="pris" value="895 DKK">
@@ -160,9 +166,23 @@
               <div class="field"><label for="recipient">Modtagerens fornavn (valgfrit)</label><input id="recipient" name="modtager" maxlength="100"></div>
               <div class="field"><label for="message">Personlig hilsen (valgfrit)</label><textarea id="message" name="hilsen" maxlength="300" placeholder="En lille hilsen til gavekortet"></textarea></div>
               <p class="small">Dine oplysninger bruges til at besvare forespørgslen og håndtere et eventuelt køb. Formularen leveres via Formspree. Spørgsmål om dine oplysninger kan sendes til <a href="mailto:kontakt@malenehovmand.dk">kontakt@malenehovmand.dk</a>. Skriv ikke følsomme oplysninger.</p>
-              <button class="button button-dark" type="submit">Send gavekortforespørgsel</button>
+              <button class="button button-dark" type="submit">Fortsæt til betaling</button>
             </fieldset>
           </form>
+          <section class="notice payment-panel" id="payment-panel" hidden aria-labelledby="payment-title" tabindex="-1">
+            <h2 id="payment-title">Tak – nu kan du betale</h2>
+            <p>Din forespørgsel er sendt. Overfør beløbet via din netbank:</p>
+            <dl class="payment-details">
+              <dt>Modtager</dt><dd>Hovmand – Kropsterapi (klinik)</dd>
+              <dt>Beløb</dt><dd>895,00 kr.</dd>
+              <dt>Reg.nr.</dt><dd>0400</dd>
+              <dt>Kontonr.</dt><dd>4034985923</dd>
+              <dt>Besked til modtager</dt><dd id="payment-reference"></dd>
+            </dl>
+            <p class="small">Husk at skrive betalingsreferencen. Gem evt. et skærmbillede af betalingsoplysningerne. Der er ikke trukket penge automatisk.</p>
+            <p>Gavekortet sendes til din e-mail efter registreret betaling. Frem til jul 2026 sker levering inden for 24 timer.</p>
+            <p class="small">Se <a href="#gavekort-vilkaar">vilkårene</a>, inden du betaler.</p>
+          </section>
           <p class="notice small" id="form-status" role="status" aria-live="polite">Bestillingen er endnu ikke åbnet. Ring gerne på <a href="tel:+4520723144">20 72 31 44</a>.</p>
         </div>
       </div>
@@ -171,21 +191,29 @@
       <h2>Sådan fungerer det</h2>
       <ol>
         <li>Udfyld formularen, så jeg ved, hvem gavekortet er til.</li>
-        <li>Du får en e-mail med betalingsoplysninger og vilkår.</li>
-        <li>Hvis du ønsker at købe gavekortet, betaler du 895 kr. via bankoverførsel.</li>
+        <li>Du får straks vist betalingsoplysninger og din betalingsreference.</li>
+        <li>Læs vilkårene. Hvis du ønsker at købe gavekortet, betaler du 895 kr. via bankoverførsel med den viste reference.</li>
         <li>Jeg sender gavekortet som PDF, når betalingen er registreret. Frem til jul 2026 leverer jeg inden for 24 timer efter registreret betaling.</li>
         <li>Modtageren booker selv en tid på <a href="/#bryggen">Islands Brygge</a> eller i <a href="/#farum">Farum</a> og oplyser gavekortnummeret.</li>
       </ol>
+      <div id="gavekort-vilkaar">
+        <h2>Vilkår for gavekort</h2>
+        <p>Gavekortet koster 895 kr. og gælder én behandling på 60 minutter hos Malene Hovmand på Islands Brygge eller i Farum. Det er gyldigt i ét år fra udstedelsen. Det leveres digitalt som PDF efter registreret bankoverførsel. Frem til jul 2026 sendes gavekortet inden for 24 timer efter registreret betaling.</p>
+        <p>Ved køb på nettet har du som udgangspunkt 14 dages fortrydelsesret. Kontakt <a href="mailto:kontakt@malenehovmand.dk">kontakt@malenehovmand.dk</a> ved fortrydelse eller spørgsmål om indløsning og tilbagebetaling.</p>
+      </div>
       <p>Spørgsmål? Ring på <a href="tel:+4520723144">20 72 31 44</a>.</p>
     </section>
   </main>
   <footer class="site-footer">© 2026 Hovmand – Kropsterapi · Islands Brygge og Farum</footer>
   <script>
-    // Formularen er til en uforpligtende forespørgsel; oplysninger og vilkår sendes før betaling.
+    // Formularen er uforpligtende. Betalingsoplysninger vises først efter bekræftet indsendelse.
     const salesApproved = true;
     const form = document.getElementById('gavekort-form');
     const fields = document.getElementById('form-fields');
     const status = document.getElementById('form-status');
+    const paymentPanel = document.getElementById('payment-panel');
+    const paymentReference = document.getElementById('payment-reference');
+    let pendingReference = null;
     if (salesApproved && /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(form.action)) {
       fields.disabled = false;
       status.textContent = '';
@@ -193,14 +221,26 @@
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const data = new FormData(form);
+        if (!pendingReference) {
+          const random = new Uint32Array(1);
+          crypto.getRandomValues(random);
+          pendingReference = 'GK-' + random[0].toString(16).toUpperCase().padStart(8, '0');
+        }
+        data.set('betalingsreference', pendingReference);
         fields.disabled = true;
         status.hidden = false;
         status.textContent = 'Sender din forespørgsel …';
         try {
           const result = await fetch(form.action, {method:'POST', body:data, headers:{Accept:'application/json'}});
           if (!result.ok) throw new Error('Formularen kunne ikke sendes');
+          paymentReference.textContent = pendingReference;
           form.reset();
-          status.textContent = 'Tak! Din forespørgsel er sendt. Jeg vender tilbage på e-mail med betalingsoplysninger og vilkår.';
+          form.hidden = true;
+          status.textContent = 'Tak! Din forespørgsel er sendt.';
+          status.hidden = true;
+          paymentPanel.hidden = false;
+          paymentPanel.focus();
+          pendingReference = null;
         } catch (error) {
           status.textContent = 'Forespørgslen kunne ikke sendes. Prøv igen, eller ring på 20 72 31 44.';
         } finally { fields.disabled = false; }
